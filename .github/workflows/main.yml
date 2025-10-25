@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <math.h>
+
+double calculate_auc(double tp_rate[], double fp_rate[], int n) {
+    double auc = 0.0;
+    for (int i = 1; i < n; i++) {
+        auc += (fp_rate[i] - fp_rate[i - 1]) * (tp_rate[i] + tp_rate[i - 1]) / 2.0;
+    }
+    return auc;
+}
+
+int main() {
+    double tp, fp, tn, fn;
+
+    printf("输入真正例(TP)数量: ");
+    scanf_s("%lf", &tp);
+    printf("输入假正例(FP)数量: ");
+    scanf_s("%lf", &fp);
+    printf("输入真反例(TN)数量: ");
+    scanf_s("%lf", &tn);
+    printf("输入假反例(FN)数量: ");
+    scanf_s("%lf", &fn);
+
+    double precision = tp / (tp + fp);
+    double recall = tp / (tp + fn);
+    double f1_score = 2 * precision * recall / (precision + recall);
+
+    double tpr = tp / (tp + fn);
+    double fpr = fp / (fp + tn);
+
+    double tp_rates[2] = { 0.0, tpr };
+    double fp_rates[2] = { 0.0, fpr };
+    double auc = calculate_auc(tp_rates, fp_rates, 2);
+
+    printf("\n评估指标结果:\n");
+    printf("查准率 (Precision): %.4f\n", precision);
+    printf("查全率 (Recall): %.4f\n", recall);
+    printf("F1值: %.4f\n", f1_score);
+    printf("AUC值: %.4f\n", auc);
+
+    return 0;
+}
